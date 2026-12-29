@@ -1,0 +1,105 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOqKurJIhsgob+B7QVVElMs",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/riyaz1979/ClaudePlatform101/blob/main/notebooks/create_github_scaffolding.pynb\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "eD5rBnx8q7La",
+        "outputId": "6c60d281-ef19-4fa9-8437-1b5cc5af6756"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Cloning into '/content/ClaudePlatform101'...\n",
+            "remote: Enumerating objects: 4, done.\u001b[K\n",
+            "remote: Counting objects: 100% (4/4), done.\u001b[K\n",
+            "remote: Compressing objects: 100% (4/4), done.\u001b[K\n",
+            "remote: Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)\u001b[K\n",
+            "Receiving objects: 100% (4/4), done.\n",
+            "/content/ClaudePlatform101\n",
+            "[main de7dc24] Initialize bare-minimum project structure\n",
+            " 3 files changed, 3 insertions(+)\n",
+            " create mode 100644 requirements.txt\n",
+            " create mode 100644 src/__init__.py\n",
+            " create mode 100644 src/main.py\n",
+            "Enumerating objects: 7, done.\n",
+            "Counting objects: 100% (7/7), done.\n",
+            "Delta compression using up to 2 threads\n",
+            "Compressing objects: 100% (4/4), done.\n",
+            "Writing objects: 100% (6/6), 535 bytes | 535.00 KiB/s, done.\n",
+            "Total 6 (delta 0), reused 0 (delta 0), pack-reused 0\n",
+            "To https://github.com/riyaz1979/ClaudePlatform101.git\n",
+            "   1730163..de7dc24  main -> main\n"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "from google.colab import userdata\n",
+        "\n",
+        "# Replace these with your GitHub details\n",
+        "GITHUB_USER = \"riyaz1979\"\n",
+        "REPO_NAME = \"ClaudePlatform101\"\n",
+        "GIT_EMAIL = \"riyaz.patanwala@gmail.com\"\n",
+        "\n",
+        "TOKEN = userdata.get(\"github_token\")\n",
+        "REPO_URL = f\"https://{TOKEN}@github.com/{GITHUB_USER}/{REPO_NAME}.git\"\n",
+        "REPO_DIR = f\"/content/{REPO_NAME}\"\n",
+        "\n",
+        "# 1. Clone the newly created repo\n",
+        "!git clone {REPO_URL} {REPO_DIR}\n",
+        "%cd {REPO_DIR}\n",
+        "\n",
+        "# 2. Create bare-minimum folders and starter files\n",
+        "os.makedirs(\"src\", exist_ok=True)\n",
+        "os.makedirs(\"notebooks\", exist_ok=True)\n",
+        "\n",
+        "open(\"src/__init__.py\", \"w\").close()\n",
+        "\n",
+        "with open(\"src/main.py\", \"w\") as f:\n",
+        "    f.write('def greet(name: str) -> str:\\n    return f\"Hello, {name}!\"\\n')\n",
+        "\n",
+        "with open(\"requirements.txt\", \"w\") as f:\n",
+        "    f.write(\"requests\\n\")\n",
+        "\n",
+        "# 3. Commit and push structure to GitHub\n",
+        "!git config user.name \"{GITHUB_USER}\"\n",
+        "!git config user.email \"{GIT_EMAIL}\"\n",
+        "!git add .\n",
+        "!git commit -m \"Initialize bare-minimum project structure\"\n",
+        "!git push origin main\n"
+      ]
+    }
+  ]
+}
